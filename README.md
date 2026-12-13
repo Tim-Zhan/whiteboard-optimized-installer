@@ -1,34 +1,53 @@
-# Whiteboard 优化版 一键安装
+# Whiteboard 优化版
 
-基于官方 **Microsoft Whiteboard 20.11214.5532.0**（x64 / UWP）重打包的一键安装程序。
+微软白板（Microsoft Whiteboard）的优化版。下载、双击、装完就能用，**原来的白板数据会自动保留**。
 
-## 下载
+## 和商店版有什么不一样
 
-[`dist/Whiteboard优化版-一键安装.exe`](dist/Whiteboard优化版-一键安装.exe) — 53 MB，单文件，安装内容已内嵌，不用解压。
+- **写字更跟手**：保存笔迹时的卡顿明显减少，长笔画、多图层也不容易顿一下
+- **后台更安静**：关掉了遥测上报，不登录微软账号也能正常用
+- **启动、切页更快**：去掉了旧系统的兼容分支
+- 显示名是 **Whiteboard Optimized**，方便和商店版区分
 
-## 安装
+## 怎么装
 
-1. 双击 exe（会弹 UAC，需要管理员）；
-2. 菜单选 **1 全部安装**，或 **2 只装 Whiteboard 优化版**；
-3. 装完在开始菜单搜索 “Whiteboard Optimized” 或 “Whiteboard”。
+1. 下载 [`dist/Whiteboard优化版-一键安装.exe`](dist/Whiteboard优化版-一键安装.exe)
+2. 双击运行，Windows 询问权限时点「是」
+3. 菜单里按 **1**（全部安装），等进度跑完
+4. 开始菜单搜 “Whiteboard” 打开
 
-## 安装器做了什么
+安装过程会自动帮你做三件事：**备份现在的白板数据 → 换成优化版 → 把数据放回去**。装完建议重启一次电脑，流畅度相关的设置才会完全生效。
 
-- 信任重打包证书 `WhiteboardRepack.cer`（本机 受信任人），打开旁加载；
-- 备份并卸载已有的 `Microsoft.Whiteboard`（同一包身份不能共存），装完自动把 `LocalState` 还原回去；
-- 安装优化包：leveldb 写缓冲/块大小/文件上限调优、关闭遥测上报、`MaxVersionTested` 提到 10.0.22621.0、显示名改为 Whiteboard Optimized；
-- 写性能配置：GPU 偏好、DWM `OverlayTestMode=5`、关闭电源节流、`WhiteboardWRT.exe` 进程优先级、高性能电源方案 — **重启一次后生效**。
+## 我的白板会丢吗
 
-## 要求与注意
+不会。安装前会把原有数据备份到 `%LOCALAPPDATA%\Whiteboard-Backup-<时间>`，装完自动还原。就算中途出问题，备份也还在。
 
-- Windows 10 1809 (17763) 及以上，x64。
-- 依赖 `Microsoft.VCLibs.140.00`、`Microsoft.NET.Native.Framework.2.2`、`Microsoft.NET.Native.Runtime.2.2`，一般已随其它商店应用存在。
-- 这是个人用途的重打包，**不是微软官方发布**；包身份仍是官方的，因此会顶掉商店版。
-- 白板数据在 `%LOCALAPPDATA%\Packages\Microsoft.Whiteboard_8wekyb3d8bbwe\LocalState`，安装前的备份在 `%LOCALAPPDATA%\Whiteboard-Backup-<时间戳>`。
-- 想换回商店版：卸载本包 → 商店重装 → 把备份目录内容拷回 `LocalState`。
+## 不想要了怎么办
 
-## 结构
+设置 → 应用 → 找到 **Microsoft Whiteboard** → 卸载，再去微软商店装回官方版就行。之前的数据备份目录不会删，需要时手动拷回去即可。
+
+## 系统要求
+
+- Windows 10 1809 及以上，或 Windows 11，**64 位**
+- 需要管理员权限（安装时会弹一次 UAC）
+
+## 常见问题
+
+**装完打不开？**
+先重启一次；还不行的话，多半是缺系统运行库。打开微软商店随便装一个应用（比如「Microsoft 照片」）通常会顺带补齐，然后再试。
+
+**和商店版能同时装吗？**
+不能。两者是同一个应用，装这个会替换掉商店版。
+
+**会弹病毒警告吗？**
+安装包没有数字签名，Windows 可能提示「已保护你的电脑」。点「更多信息 → 仍要运行」即可。
+
+## 说明
+
+本安装包是官方 20.11214.5532.0 重新打包后做的安装程序，**不是微软官方发布**，仅供个人使用。
+
+## 仓库结构
 
 ```
-dist/Whiteboard优化版-一键安装.exe   安装程序（单文件）
+dist/Whiteboard优化版-一键安装.exe    安装程序（单文件，双击即装）
 ```
