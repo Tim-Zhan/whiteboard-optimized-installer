@@ -50,7 +50,7 @@
 
 ## 官方原版（回退用）
 
-仓库里同时放了微软官方的原始安装包，**一个字节都没改**，放在 [官方原版 20.11214.5532 这个 Release](https://github.com/Tim-Zhan/whiteboard-optimized-installer/releases/tag/official-20.11214.5532) 里，文件名 `Microsoft.Whiteboard_20.11214.5532.AppxBundle`（154 MB）。
+[同一个 Release](https://github.com/Tim-Zhan/whiteboard-optimized-installer/releases/latest) 里还附了微软官方的原始安装包，**一个字节都没改**，文件名 `Microsoft.Whiteboard_20.11214.5532.AppxBundle`（154 MB）。
 
 它是优化版所基于的那一版，留着两个用处：
 
